@@ -114,12 +114,12 @@ public class ModelCheck {
             System.out.println("10. Mana negatif: PASS");
         }
 
-        // 11. Pencarian nama tanpa membedakan huruf
-        if (manager.findByName("ARJUNA") != null) {
+        // 11. Pencarian nama tanpa membedakan huruf dan spasi
+        if (manager.findByName("  ARJUNA  ") != null) {
             passed++;
-            System.out.println("11. Pencarian karakter: PASS");
+            System.out.println("11. Pencarian nama dengan spasi: PASS");
         } else {
-            System.out.println("11. Pencarian karakter: FAIL");
+            System.out.println("11. Pencarian nama dengan spasi: FAIL");
         }
 
         // 12. Menghitung jumlah karakter

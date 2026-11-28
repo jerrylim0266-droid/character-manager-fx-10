@@ -8,7 +8,7 @@ public class ModelCheck {
         System.out.println("=== MODEL CHECK ===");
 
         int passed = 0;
-        int total = 14;
+        int total = 16;
 
         // 1. Karakter valid
         Character hero = new Character(
@@ -114,7 +114,7 @@ public class ModelCheck {
             System.out.println("10. Mana negatif: PASS");
         }
 
-        // 11. Pencarian nama tanpa membedakan huruf dan spasi
+        // 11. Pencarian nama dengan huruf besar dan spasi
         if (manager.findByName("  ARJUNA  ") != null) {
             passed++;
             System.out.println("11. Pencarian nama dengan spasi: PASS");
@@ -149,6 +149,22 @@ public class ModelCheck {
             System.out.println("14. Hapus karakter: PASS");
         } else {
             System.out.println("14. Hapus karakter: FAIL");
+        }
+
+        // 15. Menolak karakter null
+        if (!manager.add(null)) {
+            passed++;
+            System.out.println("15. Menolak karakter null: PASS");
+        } else {
+            System.out.println("15. Menolak karakter null: FAIL");
+        }
+
+        // 16. Pencarian menggunakan nama null
+        if (manager.findByName(null) == null) {
+            passed++;
+            System.out.println("16. Pencarian nama null: PASS");
+        } else {
+            System.out.println("16. Pencarian nama null: FAIL");
         }
 
         System.out.println("-------------------");

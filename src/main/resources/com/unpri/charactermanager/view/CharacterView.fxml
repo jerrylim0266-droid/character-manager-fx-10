@@ -45,7 +45,7 @@
                       promptText="Pilih tipe karakter"
                       prefWidth="200"/>
 
-            <Label text="Level"/>
+            <Label text="Level"/>   
             <Spinner fx:id="levelSpinner"
                      prefWidth="200"/>
 
@@ -82,16 +82,16 @@
             </padding>
 
             <Label fx:id="statusLabel"
-                   text="Ready"
-                   style="-fx-font-size: 12px;"/>
+       text="Ready"
+       style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
 
             <Region HBox.hgrow="ALWAYS"/>
 
             <Label text="Rata-rata Level:"/>
 
             <Label fx:id="averageLevelLabel"
-                   text="0.00"
-                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+       text="0.00"
+       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2563EB;"/>
         </HBox>
     </bottom>
 

@@ -25,7 +25,8 @@
 
     <!-- FORM INPUT -->
     <left>
-        <VBox spacing="12" prefWidth="250">
+        <VBox spacing="12" prefWidth="250"
+            style="-fx-background-color: white;-fx-padding: 20; -fx-border-color:#DCE1E5; -fx-border-radius: 8; ".
             <padding>
                 <Insets top="20" right="20" bottom="20" left="20"/>
             </padding>

@@ -23,6 +23,10 @@ public class CharacterManagerApp extends Application {
         FXMLLoader loader = new FXMLLoader(viewLocation);
         Parent root = loader.load();
         CharacterController controller = loader.getController();
+        if (controller == null) {
+            throw new IllegalStateException(
+                    "CharacterView.fxml harus menetapkan fx:controller ke CharacterController.");
+        }
         controller.setManager(new CharacterManager());
 
         Scene scene = new Scene(root);

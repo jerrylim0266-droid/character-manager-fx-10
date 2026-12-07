@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
@@ -75,9 +74,14 @@ public class CharacterManager {
         return characters.size();
     }
 
-    // Mengambil salinan daftar karakter
-    public List<Character> getAll() {
+    // Mengambil seluruh karakter sesuai kontrak dosen
+    public List<Character> getAllCharacter() {
         return new ArrayList<>(characters);
+    }
+
+    // Alias untuk mempertahankan kompatibilitas kode lama
+    public List<Character> getAll() {
+        return getAllCharacter();
     }
 
     // Menghitung rata-rata level

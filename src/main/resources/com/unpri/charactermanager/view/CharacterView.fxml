@@ -1,57 +1,123 @@
-package com.unpri.charactermanager;
+<?xml version="1.0" encoding="UTF-8"?>
 
-import com.unpri.charactermanager.model.CharacterManager;
-import com.unpri.charactermanager.view.CharacterController;
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-import java.net.URL;
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            prefWidth="900"
+            prefHeight="600"
+            style="-fx-background-color: #F4F6F8;">
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <padding>
+                <Insets top="20" right="20"
+                        bottom="20" left="20"/>
+            </padding>
 
-public class CharacterManagerApp {
+            <Label text="CHARACTER MANAGER v0.7"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
 
-    public static void main(String[] args) {
-        Application.launch(FxApplication.class, args);
-    }
+    <!-- FORM INPUT -->
+    <left>
+        <VBox spacing="12"
+              prefWidth="250"
+              style="-fx-background-color: white;">
 
-    public static class FxApplication extends Application {
+            <padding>
+                <Insets top="20" right="20"
+                        bottom="20" left="20"/>
+            </padding>
 
-        @Override
-        public void start(Stage stage) throws Exception {
+            <Label text="Form Character"
+                   style="-fx-font-size: 18px;
+                          -fx-font-weight: bold;"/>
 
-            URL viewLocation = getClass().getResource(
-                    "/com/unpri/charactermanager/view/CharacterView.fxml"
-            );
+            <Separator/>
 
-            if (viewLocation == null) {
-                throw new IllegalStateException(
-                        "CharacterView.fxml tidak ditemukan."
-                );
-            }
+            <Label text="Nama Karakter"/>
 
-            FXMLLoader loader = new FXMLLoader(viewLocation);
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama karakter"
+                       onAction="#handleSave"/>
 
-            Parent root = loader.load();
+            <Label text="Tipe Karakter"/>
 
-            CharacterController controller = loader.getController();
+            <ComboBox fx:id="typeComboBox"
+                      promptText="Pilih tipe karakter"
+                      prefWidth="200"/>
 
-            if (controller == null) {
-                throw new IllegalStateException(
-                        "CharacterView.fxml harus menetapkan fx:controller."
-                );
-            }
+            <Label text="Level"/>
 
-            controller.setManager(new CharacterManager());
+            <Spinner fx:id="levelSpinner"
+                     editable="true"
+                     prefWidth="200"/>
 
-            Scene scene = new Scene(root);
+            <HBox spacing="10">
+                <Button fx:id="saveButton"
+                        text="Simpan"
+                        prefWidth="100"
+                        onAction="#handleSave"/>
 
-            stage.setTitle("Character Manager v0.7");
-            stage.setScene(scene);
-            stage.show();
-        }
-    }
-}
+                <Button fx:id="resetButton"
+                        text="Reset"
+                        prefWidth="100"
+                        onAction="#handleReset"/>
+            </HBox>
+        </VBox>
+    </left>
 
+    <!-- DAFTAR KARAKTER -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: transparent;">
+
+            <VBox fx:id="characterCardsContainer"
+                  spacing="10">
+
+                <padding>
+                    <Insets top="20" right="20"
+                            bottom="20" left="20"/>
+                </padding>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- STATUS -->
+    <bottom>
+        <HBox spacing="20"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #DFE6E9;">
+
+            <padding>
+                <Insets top="15" right="20"
+                        bottom="15" left="20"/>
+            </padding>
+
+            <Label fx:id="statusLabel"
+                   text="Ready"
+                   style="-fx-text-fill: #64748B;
+                          -fx-font-size: 13px;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Rata-rata Level:"/>
+
+            <Label fx:id="averageLevelLabel"
+                   text="0.00"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2563EB;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
